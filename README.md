@@ -1,12 +1,12 @@
 # 🍋 Lemon Leaf Disease Detection
 
-An AI-powered web application for detecting and classifying lemon leaf diseases using **YOLOv10** and **DenseNet121**.
+An AI-powered web application for detecting and classifying lemon leaf diseases using **ConvNextv2** and **ConvNextv2**.
 
 ## Overview
 
 This project combines object detection and image classification to identify diseases in lemon leaves.
 
-* **YOLOv26**: Detects disease regions and generates bounding boxes.
+* **YOLOv26n**: Detects disease regions and generates bounding boxes.
 * **ConvNextv2**: Classifies the detected disease.
 * **FastAPI**: Backend API service.
 * **React.js**: Modern frontend dashboard.
@@ -51,8 +51,8 @@ project/
 ├── frontend/
 ├── backend/
 │   ├── models/
-│   │   ├── DenseNet121.keras
-│   │   └── best.pt
+│   │   ├── ConvNextv2
+│   │   └── yolov26n
 │   ├── uploads/
 │   ├── results/
 │   └── main.py
@@ -67,8 +67,8 @@ project/
 
 1. Upload image
 2. Image preprocessing
-3. YOLOv10 disease localization
-4. DenseNet121 disease classification
+3. YOLOv26n disease localization
+4. ConvNextv2 disease classification
 5. Confidence score generation
 6. Results displayed on dashboard
 
@@ -80,13 +80,13 @@ project/
 Input Image
       │
       ▼
-YOLOv10 Detection
+YOLOv26n Detection
       │
       ▼
 Disease Region
       │
       ▼
-DenseNet121 Classification
+ConvNextv2 Classification
       │
       ▼
 Prediction + Confidence
