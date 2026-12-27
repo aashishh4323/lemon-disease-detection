@@ -36,8 +36,8 @@ This project combines object detection and image classification to identify dise
 ### Backend
 
 * FastAPI
-* TensorFlow / Keras
-* Ultralytics YOLOv10
+* Pytorch / ConvNextv2
+* Ultralytics YOLOv26
 * OpenCV
 * NumPy
 
