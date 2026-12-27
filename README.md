@@ -1,6 +1,6 @@
 # 🍋 Lemon Leaf Disease Detection
 
-An AI-powered web application for detecting and classifying lemon leaf diseases using **ConvNextv2** and **ConvNextv2**.
+An AI-powered web application for detecting and classifying lemon leaf diseases using **YOLOv26n** and **ConvNextv2**.
 
 ## Overview
 
