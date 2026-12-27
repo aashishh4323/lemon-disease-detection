@@ -6,8 +6,8 @@ An AI-powered web application for detecting and classifying lemon leaf diseases 
 
 This project combines object detection and image classification to identify diseases in lemon leaves.
 
-* **YOLOv10**: Detects disease regions and generates bounding boxes.
-* **DenseNet121**: Classifies the detected disease.
+* **YOLOv26**: Detects disease regions and generates bounding boxes.
+* **ConvNextv2**: Classifies the detected disease.
 * **FastAPI**: Backend API service.
 * **React.js**: Modern frontend dashboard.
 
