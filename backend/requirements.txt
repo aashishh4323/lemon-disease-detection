@@ -2,9 +2,10 @@ fastapi
 uvicorn[standard]
 python-multipart
 pydantic
-tensorflow
-keras
+torch
+torchvision
 ultralytics
+timm
 opencv-python
 Pillow
 numpy

@@ -114,7 +114,7 @@ function App() {
           <p className="eyebrow">Lemon Leaf Disease Detection</p>
           <h1>Smart plant health monitoring with AI explainability</h1>
           <p className="hero-copy">
-            Upload a leaf image, detect disease with DenseNet121, and localize symptoms with YOLOv10.
+            Upload a leaf image, detect disease with ConvNeXtV2-Base, and localize symptoms with YOLO.
           </p>
         </div>
         <button className="theme-toggle" onClick={toggleTheme}>
@@ -127,11 +127,11 @@ function App() {
         <div className="grid two-column">
           <article>
             <h3>Classification</h3>
-            <p>DenseNet121-based disease classifier trained to identify common lemon leaf conditions with strong accuracy.</p>
+            <p>ConvNeXtV2-Base disease classifier trained to identify common lemon leaf conditions with strong accuracy.</p>
           </article>
           <article>
             <h3>Localization</h3>
-            <p>YOLOv10 locates affected regions on lemon leaf imagery so you can see where symptoms appear.</p>
+            <p>YOLO locates affected regions on lemon leaf imagery so you can see where symptoms appear.</p>
           </article>
         </div>
       </section>

@@ -132,7 +132,8 @@ async def predict_image(
 
     boxed_image = (
         model_manager.draw_disease_boxes(
-            image
+            image,
+            detections=detections
         )
     )
 
@@ -160,7 +161,7 @@ async def predict_image(
         ),
         "bounding_boxes": detections,
         "model_used":
-            "DenseNet121.keras + YOLOv10",
+            "ConvNeXtV2-Base + YOLO",
         "inference_time":
             inference_time,
         "uploaded_image":
@@ -247,7 +248,8 @@ async def capture_image():
 
     boxed_image = (
         model_manager.draw_disease_boxes(
-            image
+            image,
+            detections=detections
         )
     )
 
@@ -275,7 +277,7 @@ async def capture_image():
         ),
         "bounding_boxes": detections,
         "model_used":
-            "DenseNet121.keras + YOLOv10",
+            "ConvNeXtV2-Base + YOLO",
         "inference_time":
             inference_time,
         "uploaded_image":

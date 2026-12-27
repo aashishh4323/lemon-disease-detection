@@ -2,11 +2,31 @@ import os
 # pyrefly: ignore [missing-import]
 import numpy as np
 from PIL import Image, ImageDraw
+import torch
+import timm
 
 from ultralytics import YOLO
 
-from keras.models import load_model
-from keras.applications.densenet import preprocess_input
+
+class LeafClassifier(torch.nn.Module):
+
+    def __init__(self):
+        super().__init__()
+        self.backbone = timm.create_model(
+            "convnextv2_base.fcmae_ft_in22k_in1k",
+            pretrained=False,
+            num_classes=0
+        )
+        self.drop = torch.nn.Dropout(0.324)
+        self.fc = torch.nn.Linear(
+            self.backbone.num_features,
+            9
+        )
+
+    def forward(self, image):
+        features = self.backbone(image)
+        features = self.drop(features)
+        return self.fc(features)
 
 
 class ModelManager:
@@ -21,7 +41,7 @@ class ModelManager:
 
         model_path = os.path.join(
             self.models_dir,
-            "DenseNet121.keras"
+            "best_lemon_leaf_convnextv2 (1).pt"
         )
 
         if not os.path.exists(model_path):
@@ -29,14 +49,15 @@ class ModelManager:
                 f"Classification model not found at {model_path}"
             )
 
-        return load_model(
+        model = LeafClassifier()
+        state_dict = torch.load(
             model_path,
-            custom_objects={
-                "preprocess_input": preprocess_input
-            },
-            compile=False,
-            safe_mode=False
+            map_location="cpu",
+            weights_only=True
         )
+        model.load_state_dict(state_dict)
+        model.eval()
+        return model
 
     def _load_object_detector(self):
 
@@ -59,19 +80,46 @@ class ModelManager:
 
         image = image.convert("RGB")
 
-        image = image.resize((224, 224))
+        width, height = image.size
+        scale = 224 / min(width, height)
+        image = image.resize(
+            (
+                int(round(width * scale)),
+                int(round(height * scale))
+            ),
+            Image.Resampling.BILINEAR
+        )
+
+        width, height = image.size
+        left = (width - 224) // 2
+        top = (height - 224) // 2
+        image = image.crop(
+            (left, top, left + 224, top + 224)
+        )
 
         image_array = np.array(
             image,
             dtype=np.float32
+        ) / 255.0
+
+        mean = np.array(
+            [0.485, 0.456, 0.406],
+            dtype=np.float32
+        )
+        std = np.array(
+            [0.229, 0.224, 0.225],
+            dtype=np.float32
+        )
+        image_array = (image_array - mean) / std
+        image_array = np.transpose(
+            image_array,
+            (2, 0, 1)
         )
 
-        image_array = np.expand_dims(
+        return np.expand_dims(
             image_array,
             axis=0
         )
-
-        return image_array
 
     def classify(
         self,
@@ -82,10 +130,14 @@ class ModelManager:
             image
         )
 
-        predictions = self.classification_model.predict(
-            input_tensor,
-            verbose=0
-        )
+        input_tensor = torch.from_numpy(input_tensor)
+
+        with torch.inference_mode():
+            logits = self.classification_model(input_tensor)
+            predictions = torch.softmax(
+                logits,
+                dim=1
+            ).cpu().numpy()
 
         prediction = predictions[0]
 
@@ -164,12 +216,14 @@ class ModelManager:
 
     def draw_disease_boxes(
         self,
-        image: Image.Image
+        image: Image.Image,
+        detections=None
     ):
 
         image = image.convert("RGB")
 
-        detections = self.detect(image)
+        if detections is None:
+            detections = self.detect(image)
 
         output_image = image.copy()
 
@@ -216,12 +270,15 @@ class ModelManager:
     ) -> str:
 
         labels = [
-            "Black Spot",
-            "Leaf Rust",
-            "Powdery Mildew",
-            "Healthy",
+            "Anthracnose",
             "Bacterial Blight",
-            "Nutrient Deficiency"
+            "Citrus Canker",
+            "Curl Virus",
+            "Deficiency Leaf",
+            "Dry Leaf",
+            "Healthy Leaf",
+            "Sooty Mould",
+            "Spider Mites"
         ]
 
         if 0 <= label_index < len(labels):

@@ -22,3 +22,8 @@ build/
 backend/uploads/
 backend/results/
 backend/shap_outputs/
+
+
+
+# PyTorch model weights
+*.pt
